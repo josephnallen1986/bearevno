@@ -1,0 +1,55 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+  <h1 class="hero-title">BearEvno: 🎵🐾</h1>
+  <p class="hero-greek"><em>ερευνώ</em> (Erevno): to research, to innovate, to explore</p>
+  <p class="hero-tagline">A platform that inspires the youth to become more involved in their community and creates an environment where beneficial discussions occur.</p>
+</section>
+
+<div class="torn-edge">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L0,20 Q30,38 60,22 Q90,6 120,28 Q150,44 180,20 Q210,0 240,18 Q270,36 300,14 Q330,0 360,24 Q390,42 420,16 Q450,0 480,22 Q510,38 540,12 Q570,0 600,26 Q630,44 660,18 Q690,0 720,24 Q750,40 780,10 Q810,0 840,28 Q870,44 900,16 Q930,0 960,22 Q990,38 1020,14 Q1050,0 1080,26 Q1110,44 1140,18 Q1170,2 1200,20 L1200,0 Z" fill="#e8dcc8"/>
+  </svg>
+</div>
+
+<section class="org-section">
+  <h2>Our Organization</h2>
+  <div class="org-items">
+    <div>
+      <p class="org-item-label">Offer an Opportunity &ndash;</p>
+      <p class="org-item-body">teens can learn and understand current events through the research of others and create a space that fosters creativity and supports awareness</p>
+    </div>
+    <div>
+      <p class="org-item-label">Inspire Curiosity &ndash;</p>
+      <p class="org-item-body">encourage taking action towards a deeper understanding of public issues or foreign topics</p>
+    </div>
+    <div>
+      <p class="org-item-label">Symbiosis &ndash;</p>
+      <p class="org-item-body">a place where teens are reading to gain knowledge and publishing to share knowledge</p>
+    </div>
+  </div>
+</section>
+
+<div class="torn-edge">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 L0,20 Q30,2 60,18 Q90,34 120,12 Q150,0 180,20 Q210,40 240,22 Q270,4 300,26 Q330,40 360,16 Q390,0 420,24 Q450,40 480,18 Q510,2 540,28 Q570,40 600,14 Q630,0 660,22 Q690,40 720,16 Q750,0 780,30 Q810,40 840,12 Q870,0 900,24 Q930,40 960,18 Q990,2 1020,26 Q1050,40 1080,14 Q1110,0 1140,22 Q1170,38 1200,20 L1200,40 Z" fill="#c8a96e"/>
+  </svg>
+</div>
+
+<section class="blog-section">
+  <h2>Latest Posts</h2>
+  <div class="post-grid">
+    {% for post in site.posts limit:3 %}
+    <a href="{{ post.url | relative_url }}" class="post-card">
+      <p class="post-card-meta">{{ post.date | date: "%B %d, %Y" }}{% if post.category %} &middot; {{ post.category }}{% endif %}</p>
+      <p class="post-card-title">{{ post.title }}</p>
+      {% if post.author %}<p class="post-card-author">By {{ post.author }}</p>{% endif %}
+      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+      <p class="post-card-read">Read More &rarr;</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>

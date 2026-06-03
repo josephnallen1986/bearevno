@@ -1,0 +1,20 @@
+title: BearEvno
+description: TVHS Research Archive — to research, to innovate, to explore
+baseurl: ""
+url: "https://yourusername.github.io"
+
+theme: null
+
+plugins:
+  - jekyll-feed
+
+permalink: /blog/:year/:month/:day/:title/
+
+sass:
+  sass_dir: assets/css
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

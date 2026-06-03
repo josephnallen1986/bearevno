@@ -1,0 +1,23 @@
+---
+layout: default
+title: Explore
+description: Browse all research posts from TVHS students.
+---
+
+<section class="blog-section">
+  <h2>All Posts</h2>
+  <div class="post-grid">
+    {% for post in site.posts %}
+    <a href="{{ post.url | relative_url }}" class="post-card">
+      <p class="post-card-meta">{{ post.date | date: "%B %d, %Y" }}{% if post.category %} &middot; {{ post.category }}{% endif %}</p>
+      <p class="post-card-title">{{ post.title }}</p>
+      {% if post.author %}<p class="post-card-author">By {{ post.author }}</p>{% endif %}
+      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+      <p class="post-card-read">Read More &rarr;</p>
+    </a>
+    {% endfor %}
+    {% if site.posts.size == 0 %}
+    <p style="font-family:Georgia,serif;color:#7a5c30;font-style:italic;">No posts yet — check back soon.</p>
+    {% endif %}
+  </div>
+</section>

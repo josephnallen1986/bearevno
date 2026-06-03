@@ -1,0 +1,15 @@
+<header class="site-header">
+  <a href="{{ '/' | relative_url }}" class="site-logo">
+    <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="BearEvno Logo">
+    <span>TVHS Research Archive</span>
+  </a>
+  <nav class="site-nav">
+    <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>HOME</a>
+    <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>EXPLORE</a>
+    <a href="{{ '/search/' | relative_url }}" {% if page.url contains '/search' %}class="active"{% endif %} aria-label="Search">
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </a>
+  </nav>
+</header>

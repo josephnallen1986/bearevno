@@ -1,0 +1,58 @@
+---
+layout: default
+title: Search
+---
+
+<section class="search-section">
+  <h1>Search BearEvno</h1>
+  <input type="text" id="search-input" placeholder="Search posts...">
+  <div id="search-results"></div>
+</section>
+
+<script>
+var posts = [
+  {% for post in site.posts %}
+  {
+    title: {{ post.title | jsonify }},
+    url: {{ post.url | relative_url | jsonify }},
+    date: {{ post.date | date: "%B %d, %Y" | jsonify }},
+    author: {{ post.author | default: "" | jsonify }},
+    category: {{ post.category | default: "" | jsonify }},
+    excerpt: {{ post.excerpt | strip_html | truncatewords: 40 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+];
+
+var input = document.getElementById('search-input');
+var resultsBox = document.getElementById('search-results');
+
+function search(query) {
+  resultsBox.innerHTML = '';
+  if (!query || query.length < 2) return;
+  var q = query.toLowerCase();
+  var matches = posts.filter(function(p) {
+    return p.title.toLowerCase().includes(q)
+        || p.excerpt.toLowerCase().includes(q)
+        || p.author.toLowerCase().includes(q)
+        || p.category.toLowerCase().includes(q);
+  });
+  if (matches.length === 0) {
+    resultsBox.innerHTML = '<p style="color:#7a5c30;font-style:italic;">No results found for &ldquo;' + query + '&rdquo;.</p>';
+    return;
+  }
+  matches.forEach(function(p) {
+    var div = document.createElement('div');
+    div.className = 'search-result-item';
+    div.innerHTML = '<a href="' + p.url + '">' + p.title + '</a>'
+      + '<p>' + p.date + (p.author ? ' &middot; By ' + p.author : '') + '</p>'
+      + '<p>' + p.excerpt + '</p>';
+    resultsBox.appendChild(div);
+  });
+}
+
+input.addEventListener('input', function() { search(this.value); });
+
+var params = new URLSearchParams(window.location.search);
+var q = params.get('s');
+if (q) { input.value = q; search(q); }
+</script>
